@@ -1,54 +1,123 @@
 'use client';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
 import { contactHeroData } from '@/data/ContactPage/contactHeroData';
+import { MessageCircle, Phone, MapPin, Clock } from 'lucide-react';
 
 export default function ContactHero() {
   const { tag, tagIcon: TagIcon, titleLine1, titleGradient, description, ctaPrimary, ctaSecondary, ctaSecondaryIcon: CtaSecIcon } = contactHeroData;
 
   return (
-    <section className="relative pt-32 pb-20 overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute inset-0 overflow-hidden -z-10">
-        <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-linear-to-r from-blue-200/40 to-purple-200/40 blur-3xl"></div>
-        <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-linear-to-r from-cyan-200/40 to-blue-200/40 blur-3xl"></div>
+    <section className="min-h-[80vh] pt-30 flex items-center justify-center bg-linear-to-br from-blue-50 via-white to-purple-50 relative overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0">
+        <div className="absolute top-0 left-0 w-full h-full bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-size-[64px_64px]"></div>
+        <div className="absolute top-20 right-20 w-96 h-96 bg-blue-200 rounded-full blur-3xl opacity-20"></div>
+        <div className="absolute bottom-20 left-20 w-80 h-80 bg-purple-200 rounded-full blur-3xl opacity-20"></div>
       </div>
 
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 border border-blue-200 text-blue-700 text-sm font-medium mb-6">
-              <TagIcon className="h-4 w-4" />
-              {tag}
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+
+            {/* Left Content */}
+            <div className="space-y-8">
+              {/* Tag */}
+              <div className="inline-flex items-center gap-3 px-5 py-2 bg-white rounded-full shadow-sm border border-gray-200">
+                <TagIcon className="h-4 w-4 text-blue-600" />
+                <span className="text-gray-700 font-medium text-sm">{tag}</span>
+              </div>
+
+              {/* Title */}
+              <h1 className="text-5xl md:text-6xl font-bold text-gray-900 leading-tight">
+                {titleLine1}
+                <span className="block text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-purple-600">
+                  {titleGradient}
+                </span>
+              </h1>
+
+              {/* Description */}
+              <p className="text-xl text-gray-600 leading-relaxed max-w-lg">
+                {description}
+              </p>
+
+              {/* Quick Contact Info */}
+              <div className="grid grid-cols-2 gap-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+                    <Phone className="h-5 w-5 text-blue-600" />
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-500">Call Us</div>
+                    <div className="font-semibold text-gray-900">+1 (555) 123-4567</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
+                    <MessageCircle className="h-5 w-5 text-purple-600" />
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-500">Email</div>
+                    <div className="font-semibold text-gray-900">hello@company.com</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
+                  {ctaPrimary}
+                </Button>
+                <Button variant="outline" className="border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
+                  <CtaSecIcon className="h-4 w-4" />
+                  {ctaSecondary}
+                </Button>
+              </div>
             </div>
 
-            <h1 className="text-5xl lg:text-6xl font-bold text-slate-900 mb-6">
-              {titleLine1}
-              <span className="block bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                {titleGradient}
-              </span>
-            </h1>
+            {/* Right Content - Contact Visual */}
+            <div className="relative mb-20">
+              <div className="grid grid-cols-2 gap-6">
+                {/* Contact Cards */}
+                <div className="space-y-6">
+                  <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
+                    <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                      <MessageCircle className="h-6 w-6 text-blue-600" />
+                    </div>
+                    <h3 className="font-semibold text-gray-900 mb-2">Live Chat</h3>
+                    <p className="text-gray-600 text-sm">Instant support</p>
+                  </div>
+                  <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
+                    <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-4">
+                      <Clock className="h-6 w-6 text-green-600" />
+                    </div>
+                    <h3 className="font-semibold text-gray-900 mb-2">24/7 Support</h3>
+                    <p className="text-gray-600 text-sm">Always available</p>
+                  </div>
+                </div>
+                <div className="space-y-6 mt-12">
+                  <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
+                    <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4">
+                      <MapPin className="h-6 w-6 text-purple-600" />
+                    </div>
+                    <h3 className="font-semibold text-gray-900 mb-2">Global Offices</h3>
+                    <p className="text-gray-600 text-sm">10+ locations</p>
+                  </div>
+                  <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
+                    <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-4">
+                      <div className="w-6 h-6 bg-orange-500 rounded-lg"></div>
+                    </div>
+                    <h3 className="font-semibold text-gray-900 mb-2">Quick Response</h3>
+                    <p className="text-gray-600 text-sm">Under 2 hours</p>
+                  </div>
+                </div>
+              </div>
 
-            <p className="text-xl text-slate-600 mb-8 max-w-2xl mx-auto leading-relaxed">
-              {description}
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button className="rounded-xl px-8 py-3 bg-linear-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold">
-                {ctaPrimary}
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-              <Button variant="outline" className="rounded-xl px-8 py-3 border-2 border-slate-300 hover:border-blue-500 text-slate-700 hover:text-blue-600 font-semibold">
-                <CtaSecIcon className="mr-2 h-4 w-4" />
-                {ctaSecondary}
-              </Button>
+              {/* Floating Elements */}
+              <div className="absolute -top-4 -right-4 w-8 h-8 bg-blue-500 rounded-full shadow-lg"></div>
+              <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-purple-500 rounded-full shadow-lg"></div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

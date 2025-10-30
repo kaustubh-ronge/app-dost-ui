@@ -2,40 +2,69 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { newsletterData } from '@/data/BlogPage/newsletterData';
+import { useState } from 'react';
 
 export default function NewsletterSection() {
   const { icon: IconComponent, title, description, placeholder, buttonText } = newsletterData;
-  // TODO: Add state and submit handler for newsletter form
+  const [email, setEmail] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log('Newsletter subscription:', email);
+    setEmail('');
+  };
 
   return (
-    <section className="py-16 bg-slate-50">
-      <div className="container mx-auto px-4">
+    <section className="py-24 bg-gradient-to-br from-gray-900 to-blue-900 relative overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-10 left-10 w-32 h-32 bg-white rounded-full"></div>
+        <div className="absolute bottom-10 right-10 w-24 h-24 bg-white rounded-full"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-white rounded-full"></div>
+      </div>
+
+      <div className="container mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="max-w-2xl mx-auto text-center"
+          className="max-w-3xl mx-auto"
         >
-          <div className="bg-white rounded-2xl p-8 shadow-lg border border-slate-200">
-            <div className="h-16 w-16 rounded-2xl bg-linear-to-r from-blue-500 to-purple-600 flex items-center justify-center mx-auto mb-6">
-              <IconComponent className="h-8 w-8 text-white" />
+          <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-12 border border-white/20 text-center">
+            {/* Icon */}
+            <div className="w-20 h-20 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-8">
+              <IconComponent className="h-10 w-10 text-white" />
             </div>
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">{title}</h2>
-            <p className="text-slate-600 mb-6">
+
+            {/* Content */}
+            <h2 className="text-4xl font-bold text-white mb-6">{title}</h2>
+            <p className="text-xl text-gray-300 mb-8 leading-relaxed">
               {description}
             </p>
-            {/* TODO: Make this a form element */}
-            <div className="flex flex-col sm:flex-row gap-4">
-              <input
-                type="email"
-                placeholder={placeholder}
-                className="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-300"
-                aria-label="Email for newsletter"
-              />
-              <Button className="rounded-xl px-6 py-3 bg-linear-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold">
-                {buttonText}
-              </Button>
-            </div>
+
+            {/* Form */}
+            <form onSubmit={handleSubmit} className="max-w-md mx-auto">
+              <div className="flex flex-col sm:flex-row gap-4">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder={placeholder}
+                  className="flex-1 px-6 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:border-white/40 focus:ring-2 focus:ring-white/20 transition-all duration-300"
+                  required
+                />
+                <Button 
+                  type="submit"
+                  className="bg-white text-gray-900 hover:bg-gray-100 px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300 hover:scale-105"
+                >
+                  {buttonText}
+                </Button>
+              </div>
+            </form>
+
+            {/* Privacy Note */}
+            <p className="text-gray-400 text-sm mt-6">
+              No spam ever. Unsubscribe anytime.
+            </p>
           </div>
         </motion.div>
       </div>

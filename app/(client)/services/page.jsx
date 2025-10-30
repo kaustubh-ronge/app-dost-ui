@@ -2,8 +2,8 @@ import ServicesParent from './_components/ServicesParent';
 
 export default function ServicesPage() {
   return (
-    // The background div remains here
-    <div className="min-h-screen bg-linear-to-br from-white via-blue-50/30 to-purple-50/20 md:px-10">
+    <div className="px-10 min-h-screen">
+      <div className="fixed inset-0 bg-grid-slate-100 mask-[linear-gradient(0deg,white,rgba(255,255,255,0.6))] -z-10" />
       <ServicesParent />
     </div>
   );
